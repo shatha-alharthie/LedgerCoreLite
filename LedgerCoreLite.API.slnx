@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="LedgerCoreLite.API/LedgerCoreLite.API.csproj" />
+  <Project Path="LedgerCoreLite.BLL/LedgerCoreLite.BLL.csproj" />
+  <Project Path="LedgerCoreLite.DAL/LedgerCoreLite.DAL.csproj" />
+  <Project Path="LedgerCoreLite.IntegrationTests/LedgerCoreLite.IntegrationTests.csproj" Id="ad0f03f1-7c0e-455d-a198-00207ecc4451" />
+  <Project Path="LedgerCoreLite.UnitTests/LedgerCoreLite.UnitTests.csproj" Id="13e08b83-5e9c-44e1-8dbe-f3056bb7db02" />
+</Solution>
