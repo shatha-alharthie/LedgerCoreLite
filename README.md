@@ -4,18 +4,15 @@ A simulated SAR-only financial ledger. **No real funds, payments, bank integrati
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Client[Swagger / HTTP client] --> API[ASP.NET Core Web API]
-    API --> BLL[Business Logic Layer]
-    BLL --> DAL[Data Access Layer / ADO.NET]
-    API -. Dependency injection .-> DAL
-    DAL --> SQL[(SQL Server 2022)]
-    Unit[Unit tests] -.-> BLL
-    Integration[Integration tests] -.-> DAL
-```
+![LedgerCore Lite Architecture](docs/architecture.svg)
 
 `API → BLL → DAL → SQL Server` with dependency injection. The API handles HTTP, JWT and role enforcement; BLL validates business inputs; DAL maps strongly typed procedure calls; SQL Server owns atomic financial writes, row locks, idempotency and accounting consistency. See [ERD](docs/ERD.md) and [engineering decisions](docs/EngineeringDecisions.md).
+
+## Database Design
+
+![LedgerCore Lite Database ERD](docs/erd.svg)
+
+The relational model uses six tables with explicit foreign keys, immutable financial history, and a transactionally maintained balance projection. See the [database model](docs/ERD.md) for details.
 
 ## Highlights
 
