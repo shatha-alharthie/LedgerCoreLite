@@ -2,6 +2,15 @@
 
 A simulated SAR-only financial ledger. **No real funds, payments, bank integrations, or production financial use.** Built as a backend portfolio project using .NET 8, ASP.NET Core Web API, SQL Server 2022, ADO.NET and stored procedures.
 
+## Key Features
+
+- 16 REST endpoints, six SQL tables and 15 stored procedures.
+- Double-entry ledger, atomic deposits, withdrawals and transfers.
+- SQL application locks, ordered account locks, idempotency and reconciliation.
+- Three roles: Customer, FinancialOfficer and Auditor.
+- JWT authentication, BCrypt hashing, input validation and rate limiting.
+- 31 passing automated tests in the documented local run.
+
 ## Architecture
 
 ![LedgerCore Lite Architecture](docs/architecture.svg)
@@ -14,14 +23,30 @@ A simulated SAR-only financial ledger. **No real funds, payments, bank integrati
 
 The relational model uses six tables with explicit foreign keys, immutable financial history, and a transactionally maintained balance projection. See the [database model](docs/ERD.md) for details.
 
-## Highlights
 
-- 16 REST endpoints, six SQL tables and 15 stored procedures.
-- Double-entry ledger, atomic deposits, withdrawals and transfers.
-- SQL application locks, ordered account locks, idempotency and reconciliation.
-- Three roles: Customer, FinancialOfficer and Auditor.
-- JWT authentication, BCrypt hashing, input validation and rate limiting.
-- 31 passing automated tests in the documented local run.
+## Technologies
+
+- C#
+- ASP.NET Core 8 Web API
+- SQL Server 2022
+- ADO.NET and Stored Procedures
+- JWT Bearer Authentication
+- BCrypt
+- Swagger / OpenAPI
+- xUnit
+
+## Project Structure
+
+```text
+LedgerCoreLite
+├── LedgerCoreLite.API
+├── LedgerCoreLite.BLL
+├── LedgerCoreLite.DAL
+├── LedgerCoreLite.UnitTests
+├── LedgerCoreLite.IntegrationTests
+├── Database
+└── docs
+```
 
 ## Run locally (Windows / Visual Studio)
 
